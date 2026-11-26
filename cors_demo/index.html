@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CORS 实验</title>
+</head>
+<body>
+
+<button onclick="loadNotes()">请求笔记接口</button>
+<pre id="result">请点击按钮开始测试</pre>
+
+<script>
+async function loadNotes() {
+    const output = document.getElementById("result");
+
+    try {
+        // 浏览器从当前页面的源，向另一个源发送请求
+        const response = await fetch(
+            "http://127.0.0.1:8000/notes?cors_test=allow1",
+            // 下面的接口是为了测试，防止浏览器缓存记住预检结果，实际使用中不需要
+            // http://127.0.0.1:8000/notes?cors_test=deny1
+            // 默认成功；做拒绝实验时，后端移除 X-Study，并换成未用过的查询参数值。
+            {
+                method: "GET",
+                // 衔接第五章 Cookie：允许携带匹配的 Cookie，不会创建 Cookie 或自动登录。
+                credentials: "include",
+                headers: {
+                    // 自定义请求头，触发 CORS 预检请求
+                    "X-Study": "fastapi"
+                }
+            }
+        );
+
+        const data = await response.json();
+        const duration = response.headers.get("Process-Time");
+
+        output.textContent =
+            "页面来源：" + location.origin + "\n" +
+            "HTTP 状态码：" + response.status + "\n" +
+            JSON.stringify(data, null, 2) + "\n" +
+            "响应头中的耗时：" + duration;
+    } catch (error) {
+        output.textContent = "请求失败：" + error.message;
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# 本机真实配置；示例文件只保留配置名称和无密钥的示例值。
+.env
+.env.*
+!.env.example
+
+# 虚拟环境、Python 缓存和章节整理原稿均留在本机。
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.chapter*-backup/
+
+# 本地上传数据、大文件测试样本和生成的可视化预览。
+uploads/
+/document/AI应用开发工程师学习指南_大文件.txt
+.visualizations/*
+!.visualizations/middleware-onion.svg

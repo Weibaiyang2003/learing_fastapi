@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="660" viewBox="0 0 840 660" role="img" aria-labelledby="title description">
+  <title id="title">FastAPI 中间件的洋葱模型</title>
+  <desc id="description">请求依次经过外层中间件、内层中间件和路由，响应依次经过内层和外层返回客户端。后注册的中间件在最外层。call_next 将请求交给内层，return response 将响应交回外层。</desc>
+  <defs>
+    <marker id="request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="response-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#168361"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #172536; }
+      .heading { font-size: 25px; font-weight: 600; }
+      .name { font-size: 21px; font-weight: 600; }
+      .label { font-size: 17px; }
+      .small { font-size: 15px; fill: #526175; }
+      .code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 17px; }
+    </style>
+  </defs>
+  <rect width="840" height="660" fill="#ffffff"/>
+  <text x="420" y="37" class="heading">中间件的“洋葱模型”</text>
+
+  <circle cx="420" cy="305" r="240" fill="#f1f5fb" stroke="#98a9bf" stroke-width="1.5"/>
+  <circle cx="420" cy="305" r="165" fill="#e4edf8" stroke="#8fa5bf" stroke-width="1.5"/>
+  <circle cx="420" cy="305" r="88" fill="#ffffff" stroke="#7893b4" stroke-width="1.5"/>
+
+  <text x="420" y="101" class="name">outer_middleware</text>
+  <text x="420" y="126" class="small">后注册 · 最外层 · 最先进入，最后返回</text>
+  <text x="420" y="177" class="name">log_request</text>
+  <text x="420" y="201" class="small">先注册 · 内层</text>
+  <text x="420" y="293" class="name">③ 路由处理</text>
+  <text x="420" y="325" class="code">/notes</text>
+
+  <path d="M 58 305 H 321" stroke="#2563eb" stroke-width="3.5" fill="none" marker-end="url(#request-arrow)"/>
+  <path d="M 519 305 H 782" stroke="#168361" stroke-width="3.5" fill="none" marker-end="url(#response-arrow)"/>
+  <text x="102" y="274" class="label" style="fill:#2563eb">请求进入</text>
+  <text x="738" y="274" class="label" style="fill:#168361">响应返回</text>
+  <text x="218" y="340" class="label">① 外层</text>
+  <text x="294" y="340" class="label">② 内层</text>
+  <text x="546" y="340" class="label">④ 内层</text>
+  <text x="622" y="340" class="label">⑤ 外层</text>
+
+  <text x="420" y="428" class="code">await call_next(request)</text>
+  <text x="420" y="451" class="small">把请求交给内层</text>
+  <text x="420" y="506" class="code">return response</text>
+  <text x="420" y="531" class="small">把响应交回外层</text>
+
+  <line x1="137" y1="583" x2="169" y2="583" stroke="#2563eb" stroke-width="3.5" marker-end="url(#request-arrow)"/>
+  <text x="457" y="589" class="label">请求：① 外层前半段 → ② 内层前半段 → ③ 路由</text>
+  <line x1="137" y1="619" x2="169" y2="619" stroke="#168361" stroke-width="3.5" marker-end="url(#response-arrow)"/>
+  <text x="457" y="625" class="label">响应：③ 路由 → ④ 内层后半段 → ⑤ 外层后半段</text>
+</svg>
